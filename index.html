@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 🧸💖</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#f8e1f4,#fce4ec,#fff3e0);
+}
+
+.card {
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  max-width:400px;
+}
+
+.teddy {
+  font-size:80px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-10px);}
+}
+
+h1 {
+  color:#d63384;
+  font-size:32px;
+}
+
+p {
+  color:#6a1b9a;
+}
+
+button {
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+#yes {
+  background:#ff4d88;
+  color:white;
+}
+
+#no {
+  background:white;
+  color:#d63384;
+}
+
+.response {
+  margin-top:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="teddy">🧸</div>
+  <h1>Do you love me?</h1>
+  <p>Be honest… my heart is waiting 💌</p>
+
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 😢</button>
+
+  <div class="response" id="response"></div>
+</div>
+
+<script>
+const yes = document.getElementById('yes');
+const no = document.getElementById('no');
+const res = document.getElementById('response');
+
+yes.onclick = () => {
+  res.innerHTML = "You just made my heart the happiest 🥺💖 I love you endlessly 💕";
+};
+
+const messages = [
+  "Hmm… try again baby 😳💖",
+  "That can't be true 😭💕",
+  "I'll just love you more then 🥺💘"
+];
+
+no.onclick = () => {
+  res.innerHTML = messages[Math.floor(Math.random()*messages.length)];
+};
+
+no.onmouseover = () => {
+  no.style.position = "absolute";
+  no.style.left = Math.random()*300 + "px";
+  no.style.top = Math.random()*300 + "px";
+};
+</script>
+
+</body>
+</html>
